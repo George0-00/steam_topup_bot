@@ -1,0 +1,20 @@
+services:
+  bot:
+    build: .
+    container_name: steam_topup_bot
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./data/steam_bot.db
+      LOG_FILE: logs/bot.log
+      WEBHOOK_HOST: 0.0.0.0
+      WEBHOOK_PORT: 8080
+    volumes:
+      - bot_data:/app/data
+      - bot_logs:/app/logs
+    ports:
+      - "${WEBHOOK_PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  bot_data:
+  bot_logs:

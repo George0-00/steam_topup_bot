@@ -1,0 +1,15 @@
+[Unit]
+Description=Steam Top-up Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=steambot
+WorkingDirectory=/opt/steam_topup_bot
+EnvironmentFile=/opt/steam_topup_bot/.env
+ExecStart=/opt/steam_topup_bot/venv/bin/python run.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
